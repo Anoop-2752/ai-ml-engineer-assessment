@@ -156,6 +156,8 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+.env/
+chroma_db/
 
 # Spyder project settings
 .spyderproject
@@ -216,3 +218,5 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+artifacts/

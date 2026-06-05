@@ -168,3 +168,40 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# ── FastAPI wrapper for Docker ─────────────────────────────────────────────────
+from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI(
+    title="HR Policy RAG Assistant",
+    description="Ask questions about ACME Corporation HR policies.",
+    version="1.0.0",
+)
+
+class QuestionRequest(BaseModel):
+    question: str
+
+class AnswerResponse(BaseModel):
+    question: str
+    answer: str
+
+# initialize pipeline once at startup
+@app.on_event("startup")
+async def startup():
+    global rag_chain, vectorstore_global
+    policy_text = load_policy(POLICY_FILE)
+    chunks = chunk_document(policy_text)
+    vectorstore_global = build_vectorstore(chunks)
+    rag_chain = build_rag_chain(vectorstore_global)
+    logger.info("RAG pipeline ready")
+
+@app.get("/health")
+async def health():
+    return {"status": "ok"}
+
+@app.post("/ask", response_model=AnswerResponse)
+async def ask_question(request: QuestionRequest):
+    answer = ask(rag_chain, vectorstore_global, request.question)
+    return AnswerResponse(question=request.question, answer=answer)
