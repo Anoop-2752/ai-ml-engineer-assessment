@@ -28,7 +28,7 @@ from sklearn.preprocessing import StandardScaler
 warnings.filterwarnings("ignore")
 
 
-# ── Config ────────────────────────────────────────────────────────────────────
+# Config 
 RANDOM_STATE = 42
 TEST_SIZE = 0.2
 N_SAMPLES = 100_000

@@ -170,7 +170,7 @@ if __name__ == "__main__":
     main()
 
 
-# ── FastAPI wrapper for Docker ─────────────────────────────────────────────────
+# ── FastAPI wrapper for Docker
 from fastapi import FastAPI
 from pydantic import BaseModel
 
