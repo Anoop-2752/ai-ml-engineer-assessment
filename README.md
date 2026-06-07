@@ -388,7 +388,7 @@ best_doc = sorted(
 
 ## Video Walkthrough
 
-📹 Link: *()*
+📹 Link: *(https://youtu.be/0XGv1gFpM7s)*
 
 ---
 
